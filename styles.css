@@ -1,0 +1,1251 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --ink: #081628;
+  --aqua: #42efff;
+  --mint: #44f5bf;
+  --muted: #adc3da;
+  --line: #94caff38;
+  --glass: linear-gradient(135deg, #102540f5, #08172ded);
+  --gap: clamp(12px, 1.38vw, 26px);
+  font:
+    15px 'Segoe UI',
+    Arial,
+    sans-serif;
+  color: #f4faff;
+  background: var(--ink);
+}
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+h1,
+h2,
+h3,
+p,
+h4 {
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--mint);
+}
+button,
+select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-weight: 650;
+  background: #233955;
+  cursor: pointer;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition:
+    filter 0.14s,
+    transform 0.14s,
+    border-color 0.14s;
+}
+button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  button:enabled:hover {
+    filter: brightness(1.22);
+    border-color: var(--aqua);
+    transform: translateY(-1px);
+  }
+}
+button:enabled:active {
+  filter: brightness(0.93);
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+header,
+footer {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  background: linear-gradient(105deg, #0d203a, #071326 80%);
+  box-shadow: 0 3px 20px #00205144;
+}
+header,
+nav,
+.row,
+.stat,
+#brand,
+#stats,
+#actions,
+h2,
+#time,
+#waveNum,
+#rep,
+.entry,
+#history,
+label {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: 0 var(--gap);
+  height: 82px;
+  gap: 1.7vw;
+  border-bottom: 1px solid #5586a9;
+}
+#brand {
+  gap: 9px;
+  white-space: nowrap;
+}
+#logo svg {
+  width: 45px;
+  height: 51px;
+  color: var(--aqua);
+  filter: drop-shadow(0 0 9px #00eaff53);
+}
+#logo path {
+  fill: #0a557c;
+  stroke-width: 2.55;
+}
+h1 {
+  font:
+    italic 1000 clamp(17px, 1.52vw, 28px) / 1.17 'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.7px;
+  transform: skewX(-4deg);
+}
+em {
+  color: var(--aqua);
+}
+#brand div span {
+  color: #b6cce1;
+  font-size: clamp(10px, 0.85vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.19px;
+}
+#stats {
+  justify-content: space-evenly;
+  flex: 1;
+  align-self: stretch;
+}
+.stat {
+  border-left: 1px solid var(--line);
+  gap: clamp(6px, 0.86vw, 16px);
+  flex: 1;
+  justify-content: center;
+}
+.stat:first-child {
+  flex: 1.21;
+}
+.stat > div {
+  min-width: clamp(56px, 5.22vw, 98px);
+}
+.stat svg {
+  width: clamp(21px, 2.05vw, 34px);
+  height: auto;
+  color: var(--color);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--color) 30%, transparent));
+}
+small,
+h2,
+#history,
+#phase,
+.num,
+.state {
+  font-size: 12px;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.05px;
+}
+.stat b {
+  display: block;
+  font-size: clamp(18px, 1.5vw, 26px);
+  line-height: 1.23;
+  font-variant-numeric: tabular-nums;
+}
+.stat b small {
+  font-size: 0.75em;
+  letter-spacing: 0;
+  margin-left: 3px;
+}
+#v0 {
+  color: #ffda6a;
+}
+.meter {
+  background: #334563;
+  border-radius: 3px;
+  overflow: hidden;
+  height: 4px;
+  margin-top: 5px;
+}
+.meter i {
+  background: var(--color);
+  height: 100%;
+  display: block;
+  transition: width 0.18s;
+}
+#m4 .meter {
+  mask: repeating-linear-gradient(
+    to right,
+    black 0 calc(12.5% - 2px),
+    transparent calc(12.5% - 2px) 12.5%
+  );
+  height: 6px;
+}
+nav {
+  gap: 0.53vw;
+}
+.square {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: #162b45;
+}
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #9fd5fa;
+}
+#world,
+#labels,
+#flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#world {
+  cursor: grab;
+}
+#world:active {
+  cursor: grabbing;
+}
+#labels,
+#flash {
+  pointer-events: none;
+}
+#flash {
+  box-shadow: inset 0 0 68px #ff2117;
+}
+.tag,
+.gain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  color: white;
+  box-shadow: 0 3px 6px #071a3a4d;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+  background: #091933f2;
+  border: 1px solid #a0dcff8a;
+  pointer-events: auto;
+}
+.tag::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  bottom: -11px;
+  background: #f5ffffde;
+  left: 50%;
+}
+.tag i,
+#phase:before,
+#history i {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 9px var(--color);
+}
+.gain {
+  pointer-events: none;
+  background: #0b1b2cdb;
+  color: #ffe279;
+  font-size: 14px;
+}
+.glass,
+dialog {
+  border-radius: 14px;
+  box-shadow:
+    0 7px 23px #07193e35,
+    inset 0 1px 0 #daf6ff14;
+  background: var(--glass);
+  border: 1px solid #83b6d575;
+  backdrop-filter: blur(14px);
+  color: #f5fbff;
+}
+main > .glass,
+#actions {
+  position: absolute;
+}
+#wave,
+#feed {
+  left: var(--gap);
+  padding: 16px;
+  width: 244px;
+}
+#wave,
+#radar {
+  top: var(--gap);
+}
+.row,
+#radar h2,
+label {
+  justify-content: space-between;
+}
+#waveNum {
+  font-size: 17px;
+  text-transform: uppercase;
+  gap: 5px;
+  white-space: nowrap;
+  font-weight: 800;
+}
+#waveNum small {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+#waveNum svg,
+h2 svg,
+#history svg {
+  color: var(--aqua);
+}
+#phase,
+#history i {
+  --color: var(--mint);
+}
+#phase {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+#phase.danger {
+  --color: #ff887e;
+}
+#progress {
+  display: flex;
+  gap: 4px;
+  margin: 13px 0 15px;
+}
+#progress i {
+  height: 5px;
+  border-radius: 2px;
+  background: #364b65;
+  flex: 1;
+}
+#progress .current {
+  background: var(--aqua);
+  box-shadow: 0 0 10px #00def666;
+}
+#progress .done {
+  background: var(--mint);
+}
+.primary {
+  width: 100%;
+  height: 44px;
+  color: #052b31;
+  border: 1px solid #7cffe1;
+  background: linear-gradient(#52f9ca, #24dfad);
+  box-shadow:
+    0 2px 15px #10ffd926,
+    inset 0 1px #ffffff40;
+  font-weight: 800;
+}
+#launch {
+  font-size: 16px;
+}
+#launch svg {
+  width: 17px;
+}
+#launch.running {
+  color: #ffe8de;
+  background: #6b3044;
+  border-color: #ff8886;
+}
+#time {
+  margin-top: 11px;
+  gap: 4px;
+}
+#time button {
+  height: 32px;
+  flex: 1;
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 0;
+  background: #21344e;
+}
+#time #pause {
+  margin-right: 5px;
+}
+#time svg {
+  width: 16px;
+}
+#time .active {
+  color: var(--aqua);
+  background: #0e445f;
+  border-color: #15d9fd;
+}
+#radar,
+#actions {
+  right: var(--gap);
+}
+#radar {
+  padding: 13px;
+  width: 188px;
+}
+#radar h2 {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+#threats {
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--mint);
+  text-transform: none;
+}
+#map {
+  width: 135px;
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(#143850, #07152a);
+}
+#feed,
+#actions,
+#hint {
+  bottom: var(--gap);
+}
+#feed {
+  width: 289px;
+  padding: 13px 15px;
+}
+#history {
+  padding: 0 0 8px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  width: 100%;
+  border-radius: 0;
+  gap: 8px;
+  justify-content: flex-start;
+}
+#history span {
+  margin-left: auto;
+  font-size: 18px;
+  color: #bcd3ea;
+}
+#history i {
+  width: 6px;
+  height: 6px;
+}
+.entry {
+  font-size: 12px;
+  gap: 7px;
+  margin-top: 8px;
+  line-height: 18px;
+}
+.entry span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry svg {
+  color: var(--mint);
+  width: 15px;
+  height: 15px;
+}
+.alert svg {
+  color: #ff7a6e;
+}
+.coin svg {
+  color: #ffce63;
+}
+.shield svg,
+.flag svg,
+.build svg {
+  color: var(--aqua);
+}
+time {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+#actions {
+  gap: 9px;
+}
+#actions button {
+  height: 44px;
+  border-radius: 11px;
+}
+#actions .square {
+  width: 44px;
+}
+#pulse svg,
+#pulse small {
+  color: #ffd445;
+}
+#pulse:disabled {
+  opacity: 1;
+  color: #b6c6d9;
+}
+#hint,
+#boss {
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#hint svg {
+  width: 18px;
+  color: var(--aqua);
+}
+#hint svg:last-child {
+  width: 15px;
+  color: #c2d9f6;
+}
+#boss {
+  top: 12px;
+  display: block;
+  width: 214px;
+  text-align: center;
+  color: #ffb29a;
+}
+#inspect {
+  right: var(--gap);
+  top: var(--gap);
+  width: 300px;
+  max-height: calc(100% - 2 * var(--gap));
+  overflow: auto;
+  padding: 19px;
+  z-index: 2;
+  background: linear-gradient(145deg, #142c48, #09162a);
+}
+#inspect .square,
+dialog .square {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+}
+h3 {
+  font-size: 23px;
+  line-height: 1.18;
+  margin: 8px 0 13px;
+  padding-right: 18px;
+}
+#inspect h3 {
+  font-size: 19px;
+  margin-top: 14px;
+}
+p {
+  font-size: 14px;
+  line-height: 1.53;
+  color: #bfd3ea;
+  margin: 9px 0;
+}
+dialog button:not(.square),
+#inspect button:not(.square) {
+  width: 100%;
+  min-height: 39px;
+  margin-top: 11px;
+  padding: 9px;
+}
+dialog {
+  width: min(428px, 92vw);
+  padding: 25px;
+  max-height: 88dvh;
+  background: #0e2038;
+}
+dialog::backdrop {
+  background: #02132c82;
+  backdrop-filter: blur(4px);
+}
+h4 {
+  color: var(--aqua);
+  margin-top: 16px;
+}
+label {
+  font-size: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+label strong {
+  text-align: right;
+  color: var(--mint);
+}
+select {
+  height: 34px;
+}
+.option {
+  display: block;
+  text-align: left;
+  color: var(--mint);
+}
+.option span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 4px;
+  color: #d9edff;
+}
+footer {
+  padding: 12px var(--gap) 15px;
+  border-top: 1px solid #527ea1;
+  box-shadow: 0 -4px 24px #03133236;
+}
+footer .row {
+  margin: 0 0 10px;
+}
+h2,
+#rep {
+  gap: 8px;
+}
+#rep {
+  font-size: 13px;
+  color: #ccdeed;
+}
+#rep svg {
+  color: #ffce53;
+  width: 16px;
+}
+#rep b {
+  color: #fff;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 15px);
+}
+.card {
+  position: relative;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 2px 10px;
+  background: linear-gradient(#1b324f, #11243d);
+  border-color: #405573;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.card > svg {
+  color: var(--color);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--color) 35%, transparent));
+  width: 34px;
+  height: 34px;
+  margin-bottom: 2px;
+}
+.card strong {
+  font-size: clamp(12px, 1.04vw, 17px);
+  letter-spacing: 0.05px;
+}
+.num,
+.state {
+  position: absolute;
+  top: 8px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #9fb6cc;
+}
+.num {
+  left: 9px;
+}
+.state {
+  right: 9px;
+}
+.state svg {
+  width: 14px;
+  height: 14px;
+}
+.cost {
+  font-size: 13px;
+  color: #ffda74;
+  font-variant-numeric: tabular-nums;
+}
+.locked strong {
+  color: #c2d1e1;
+}
+.locked .cost {
+  color: #b5c7df;
+}
+.ready,
+.card.selected {
+  border-color: var(--aqua);
+  background: linear-gradient(#13465e, #0d2d48);
+  box-shadow:
+    inset 0 0 13px #09ddef26,
+    0 0 13px #00d5ff29;
+}
+.ready .num,
+.ready strong {
+  color: var(--aqua);
+}
+.owned {
+  border-color: #32a392;
+}
+.owned .state {
+  color: var(--mint);
+}
+#boot {
+  position: fixed;
+  inset: 0;
+  background: #0a192e;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--aqua);
+  z-index: 5;
+  padding: 26px;
+}
+@media (max-height: 780px), (max-width: 1100px) {
+  header {
+    height: 66px;
+  }
+  #wave,
+  #feed {
+    padding: 11px 13px;
+  }
+  #radar {
+    width: 163px;
+    padding: 10px;
+  }
+  #map {
+    width: 111px;
+  }
+  footer {
+    padding: 7px var(--gap) 10px;
+  }
+  footer .row {
+    margin-bottom: 6px;
+  }
+  .card {
+    padding: 7px 0;
+    gap: 3px;
+  }
+  .card > svg {
+    width: 28px;
+    height: 28px;
+  }
+  #progress {
+    margin: 9px 0;
+  }
+  #launch {
+    height: 38px;
+  }
+  #time {
+    margin-top: 8px;
+  }
+  #feed {
+    width: 258px;
+  }
+  .entry {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  #hint {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1100px) {
+  #brand div span {
+    display: none;
+  }
+  h1 {
+    width: 91px;
+    white-space: normal;
+    line-height: 1;
+  }
+  nav .square {
+    width: 32px;
+    height: 32px;
+  }
+  .num,
+  .state {
+    font-size: 9px;
+    top: 5px;
+  }
+  .num {
+    left: 5px;
+  }
+  .state {
+    right: 5px;
+  }
+  #hint {
+    left: 55%;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 6px 10px 9px;
+  }
+  #brand div span {
+    display: none;
+  }
+  #logo svg {
+    width: 28px;
+    height: 30px;
+  }
+  h1 {
+    width: auto;
+    font-size: 18px;
+  }
+  #tools {
+    gap: 7px;
+  }
+  #stats {
+    grid-row: 2;
+    grid-column: 1/-1;
+    gap: 6px;
+  }
+  .stat:first-child {
+    border: 0;
+  }
+  .stat svg {
+    width: 18px;
+  }
+  .stat b {
+    font-size: 16px;
+  }
+  .stat small {
+    font-size: 9px;
+  }
+  .meter {
+    margin-top: 2px;
+    height: 3px;
+  }
+  #feed {
+    width: auto;
+    padding: 6px 9px;
+  }
+  #history {
+    border: 0;
+    padding: 0;
+    font-size: 10px;
+  }
+  #entries {
+    display: none;
+  }
+  #hint {
+    left: 48%;
+    padding: 7px;
+    gap: 4px;
+  }
+  #actions button {
+    height: 36px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .card strong {
+    font-size: 11px;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  #cards {
+    gap: 5px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --gap: 8px;
+  }
+  #stats {
+    gap: 0;
+  }
+  .stat {
+    gap: 3px;
+    border: 0;
+  }
+  .stat > div {
+    min-width: 0;
+  }
+  .stat small {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+  .stat b {
+    font-size: 14px;
+  }
+  .stat svg {
+    width: 14px;
+  }
+  #wave {
+    width: 207px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    padding: 9px;
+  }
+  #wave .row,
+  #time {
+    grid-column: span 2;
+  }
+  #waveNum {
+    font-size: 14px;
+  }
+  #waveNum svg {
+    width: 16px;
+    height: 17px;
+  }
+  #phase {
+    font-size: 9px;
+  }
+  #progress {
+    display: none;
+  }
+  #launch {
+    grid-column: span 2;
+    font-size: 13px;
+    height: 31px;
+  }
+  #time {
+    margin: 0;
+  }
+  #time button {
+    height: 25px;
+    font-size: 12px;
+  }
+  #radar {
+    width: 103px;
+    padding: 6px;
+  }
+  #radar h2 {
+    font-size: 0;
+    display: block;
+    text-align: center;
+  }
+  #map {
+    width: 79px;
+    margin: 4px auto 0;
+  }
+  #hint,
+  #boss {
+    left: 50%;
+    bottom: 54px;
+    top: auto;
+    font-size: 11px;
+    max-width: 95%;
+    white-space: normal;
+  }
+  #inspect {
+    width: calc(100% - 16px);
+    top: auto;
+    bottom: 8px;
+  }
+  #cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card {
+    gap: 2px;
+    padding: 5px 0;
+  }
+  .card > svg {
+    width: 23px;
+    height: 23px;
+    margin-bottom: 0;
+  }
+  .card strong,
+  .cost {
+    font-size: 10px;
+  }
+  #rep,
+  h2 {
+    font-size: 10px;
+  }
+  #actions .square {
+    width: 36px;
+  }
+  .tag {
+    font-size: 9px;
+    padding: 3px 5px;
+    gap: 3px;
+  }
+  .tag i {
+    width: 5px;
+    height: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .stat svg {
+    display: none;
+  }
+  .stat b {
+    font-size: 13px;
+  }
+  #wave {
+    width: 188px;
+  }
+  #radar {
+    width: 89px;
+  }
+  #map {
+    width: 71px;
+  }
+  .card strong {
+    font-size: 9px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  :root {
+    --gap: 6px;
+  }
+  header {
+    height: 47px;
+    display: flex;
+    gap: 6px;
+  }
+  #brand div,
+  #brand div span,
+  footer .row,
+  #radar,
+  #entries,
+  #progress,
+  .num,
+  #hint svg,
+  #waveNum svg {
+    display: none;
+  }
+  .stat > div {
+    min-width: 0;
+  }
+  #stats {
+    gap: 4px;
+  }
+  .stat small {
+    font-size: 8px;
+  }
+  .stat b {
+    font-size: 14px;
+  }
+  .stat svg {
+    width: 15px;
+  }
+  .meter {
+    margin-top: 1px;
+  }
+  #logo svg {
+    width: 29px;
+    height: 31px;
+  }
+  #wave {
+    width: 182px;
+    padding: 6px;
+    display: block;
+  }
+  #waveNum {
+    font-size: 13px;
+  }
+  #phase {
+    font-size: 9px;
+  }
+  #launch,
+  #time button {
+    font-size: 12px;
+    height: 26px;
+  }
+  #launch,
+  #time {
+    margin-top: 4px;
+  }
+  #feed {
+    padding: 4px 7px;
+    width: auto;
+  }
+  #history {
+    border: 0;
+    padding: 0;
+    font-size: 9px;
+  }
+  #cards {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .card {
+    padding: 4px 0;
+    gap: 1px;
+  }
+  .card strong,
+  .cost {
+    font-size: 9px;
+  }
+  .card > svg {
+    width: 20px;
+    height: 20px;
+  }
+  footer {
+    padding: 5px;
+  }
+  #hint {
+    font-size: 10px;
+    bottom: 6px;
+    left: 47%;
+    padding: 7px;
+  }
+  #actions button {
+    height: 31px;
+    padding: 0 4px;
+  }
+  #inspect {
+    width: 263px;
+    top: 6px;
+    bottom: auto;
+  }
+  .tag {
+    font-size: 9px;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  #hint {
+    display: none;
+  }
+  footer .row {
+    display: none;
+  }
+  .card {
+    padding: 3px 0;
+  }
+}
+#wave {
+  width: 253px;
+}
+#phase {
+  white-space: nowrap;
+}
+#waveNum {
+  font-size: 16px;
+}
+#waveNum small {
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  #wave {
+    width: 207px;
+  }
+  #waveNum {
+    font-size: 13px;
+  }
+  #waveNum small {
+    font-size: 10px;
+  }
+  #hint {
+    width: max-content;
+    max-width: 95%;
+  }
+}
+@media (max-width: 370px), (max-height: 620px) and (orientation: landscape) {
+  #wave {
+    width: 186px;
+  }
+  #waveNum {
+    font-size: 12px;
+  }
+  #phase {
+    font-size: 8px;
+  }
+}
+@media (max-width: 700px) {
+  main:has(#inspect:not([hidden])) :is(#wave, #radar, #feed, #actions, #boss) {
+    visibility: hidden;
+  }
+  #inspect {
+    padding: 14px;
+  }
+  #inspect p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  #inspect h3 {
+    margin: 9px 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  #hint {
+    left: 55%;
+    font-size: 11px;
+  }
+  .stat > div {
+    min-width: 45px;
+  }
+}
+@media (max-width: 780px) and (min-width: 701px) {
+  #hint {
+    font-size: 11px;
+  }
+}
+@media (max-width: 590px) and (orientation: landscape) {
+  #hint {
+    display: none;
+  }
+  #cards {
+    grid-template-columns: repeat(8, 81px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (min-width: 590px) and (max-height: 620px) and (orientation: landscape) {
+  #radar {
+    display: block;
+    padding: 6px;
+    width: 94px;
+  }
+  #radar h2 {
+    display: block;
+    font-size: 0;
+    text-align: center;
+  }
+  #map {
+    width: 70px;
+    margin-top: 4px;
+  }
+}
